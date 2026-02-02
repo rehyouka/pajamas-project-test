@@ -20,7 +20,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ActiveProfiles;
 
 import io.github.rehyouka.jdbc.api.WithoutDataSource;
 import io.github.rehyouka.test.AbstractApplicationTest;
@@ -31,7 +30,6 @@ import io.github.rehyouka.test.services.RedissonService;
  * @since 2025/3/30
  */
 @WithoutDataSource
-@ActiveProfiles("redisson")
 class ClusterSynchronizedTest extends AbstractApplicationTest {
     @Autowired
     RedissonService service;

@@ -31,7 +31,7 @@ import io.micrometer.common.util.StringUtils;
  * @since 2025/5/2
  */
 class PajamasPropertySourceInitializerTest extends AbstractApplicationTest {
-    String PROPERTY_SOURCE_NAME = "PROPERTY_SOURCE_PAJAMAS_STARTER";
+    String PROPERTY_SOURCE_NAME = "PROPERTY_SOURCE_PAJAMAS";
 
     @Test
     void t0() throws Exception {

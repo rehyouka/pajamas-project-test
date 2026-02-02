@@ -27,7 +27,7 @@
         <version>2025</version>
     </parent>
 
-    <artifactId>pajamas-starter-test</artifactId>
+    <artifactId>pajamas-project-test</artifactId>
     <version>2025</version>
 
     <dependencies>
