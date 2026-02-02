@@ -14,46 +14,34 @@
  * limitations under the License.
  */
 
-package io.github.rehyouka.test.mvc;
+package io.github.rehyouka.test.daydream.mvc;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-import java.util.List;
-
-import io.github.rehyouka.pillow.utils.JsonUtil;
-import io.github.rehyouka.test.AbstractMockMvcTest;
-import io.github.rehyouka.test.vos.ValidationVo;
+import io.github.rehyouka.autoconfigure.configurations.PajamasMvcAutoConfiguration;
+import io.github.rehyouka.test.controllers.HttpThrowableController;
 
 /**
  * @author william
- * @since 2025/5/3
+ * @since 2025/4/30
  */
-class ValidationMockTest extends AbstractMockMvcTest {
+@WebMvcTest(HttpThrowableController.class)
+@Import(PajamasMvcAutoConfiguration.class)
+class HttpThrowableControllerMockTest {
     @Autowired
     MockMvc mockMvc;
-
     @Test
     void t0() throws Exception {
-        ValidationVo vo = ValidationVo
-                .builder()
-                .name("   ")
-                .scores(List.of(3, 2, 1))
-                .build();
-        String jsonString = JsonUtil.stringify(vo);
-
         this.mockMvc
-                .perform(MockMvcRequestBuilders
-                        .post("/validation/t0")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(jsonString)
-                )
-                .andExpect(MockMvcResultMatchers.status().is(400))
-                .andExpect(MockMvcResultMatchers.content().string("name cannot be blank"))
+                .perform(MockMvcRequestBuilders.get("/http-throwable/t0"))
+                .andExpect(MockMvcResultMatchers.status().is(500))
+                .andExpect(MockMvcResultMatchers.content().string("t0() throws http-throwable"))
         ;
     }
 }

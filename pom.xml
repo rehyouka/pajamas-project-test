@@ -52,6 +52,10 @@
             <groupId>io.github.rehyouka</groupId>
             <artifactId>mvc</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.rehyouka</groupId>
+            <artifactId>jdbc</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
