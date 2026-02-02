@@ -16,7 +16,7 @@
 
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="main" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
-    <module name="pajamas-starter-example" />
+    <module name="pajamas-project-test" />
     <option name="SPRING_BOOT_MAIN_CLASS" value="io.github.rehyouka.test.PajamasTestApplication" />
     <method v="2">
       <option name="Make" enabled="true" />

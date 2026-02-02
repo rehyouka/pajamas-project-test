@@ -42,10 +42,6 @@
         </dependency>
         <dependency>
             <groupId>io.github.rehyouka</groupId>
-            <artifactId>strtmpl</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.github.rehyouka</groupId>
             <artifactId>captcha</artifactId>
         </dependency>
         <dependency>
@@ -56,19 +52,14 @@
             <groupId>io.github.rehyouka</groupId>
             <artifactId>jdbc</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.rehyouka</groupId>
+            <artifactId>kv</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-cache</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.github.ben-manes.caffeine</groupId>
-            <artifactId>caffeine</artifactId>
         </dependency>
     </dependencies>
 

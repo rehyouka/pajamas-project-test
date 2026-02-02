@@ -16,7 +16,7 @@
 
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="all tests" type="JUnit" factoryName="JUnit">
-    <module name="pajamas-starter-example" />
+    <module name="pajamas-project-test" />
     <option name="MAIN_CLASS_NAME" value="" />
     <option name="METHOD_NAME" value="" />
     <option name="TEST_OBJECT" value="directory" />
