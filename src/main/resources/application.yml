@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: pajamas-project-test
+  config:
+    import:
+      - "classpath:pajamas.yml"
