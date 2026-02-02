@@ -48,14 +48,14 @@
             <groupId>io.github.rehyouka</groupId>
             <artifactId>captcha</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.rehyouka</groupId>
+            <artifactId>mvc</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
