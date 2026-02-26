@@ -27,9 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+import io.github.rehyouka.auth.entities.UserEntity;
+import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.test.AbstractApplicationTest;
-import io.github.rehyouka.test.entities.UserEntity;
-import io.github.rehyouka.test.repos.UsersRepo;
 import io.github.rehyouka.test.services.UserService;
 import io.github.rehyouka.test.services.WithoutTxUserService;
 

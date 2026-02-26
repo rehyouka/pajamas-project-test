@@ -14,17 +14,20 @@
  * limitations under the License.
  */
 
-package io.github.rehyouka.test.repos;
+package io.github.rehyouka.test.controllers;
 
-import org.springframework.stereotype.Repository;
-
-import io.github.rehyouka.jdbc.api.Repo;
-import io.github.rehyouka.test.entities.UserEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * @author william
- * @since 2025/2/22
+ * @since 2026/2/26
  */
-@Repository
-public interface UsersRepo extends Repo<UserEntity> {
+@RequestMapping("/auth")
+@RestController
+public class AuthController {
+    @RequestMapping("/authorized")
+    public String authorized() {
+        return "authorized()";
+    }
 }

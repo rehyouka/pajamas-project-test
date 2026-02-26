@@ -20,10 +20,10 @@ package io.github.rehyouka.test.services;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.stereotype.Service;
 
+import io.github.rehyouka.auth.entities.UserEntity;
+import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.jdbc.api.WithoutDataSource;
 import io.github.rehyouka.jdbc.api.WithoutTx;
-import io.github.rehyouka.test.entities.UserEntity;
-import io.github.rehyouka.test.repos.UsersRepo;
 import lombok.RequiredArgsConstructor;
 
 /**

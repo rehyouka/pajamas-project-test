@@ -26,10 +26,10 @@ import org.springframework.data.domain.Sort;
 
 import java.util.Optional;
 
+import io.github.rehyouka.auth.entities.UserEntity;
+import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.jdbc.api.PageableBuilder;
 import io.github.rehyouka.test.AbstractApplicationTest;
-import io.github.rehyouka.test.entities.UserEntity;
-import io.github.rehyouka.test.repos.UsersRepo;
 
 /**
  * @author william

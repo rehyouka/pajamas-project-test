@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 
 import io.github.rehyouka.captcha.api.Puzzling;
 import io.github.rehyouka.captcha.textProducer.SimpleArithmeticTextProducer;
-import io.github.rehyouka.captcha.util.KaptchaProperties;
+import io.github.rehyouka.captcha.utils.KaptchaProperties;
 
 /**
  * @author william

@@ -22,9 +22,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import io.github.rehyouka.auth.entities.UserEntity;
+import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.jdbc.api.WithoutDataSource;
-import io.github.rehyouka.test.entities.UserEntity;
-import io.github.rehyouka.test.repos.UsersRepo;
 import lombok.RequiredArgsConstructor;
 
 /**

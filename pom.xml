@@ -56,6 +56,10 @@
             <groupId>io.github.rehyouka</groupId>
             <artifactId>kv</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.rehyouka</groupId>
+            <artifactId>auth</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
