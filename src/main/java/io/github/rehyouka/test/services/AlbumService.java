@@ -20,10 +20,11 @@ package io.github.rehyouka.test.services;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.stereotype.Service;
 
-import io.github.rehyouka.auth.entities.UserEntity;
-import io.github.rehyouka.auth.repos.UsersRepo;
+import java.util.Optional;
+
 import io.github.rehyouka.jdbc.api.WithoutDataSource;
-import io.github.rehyouka.jdbc.api.WithoutTx;
+import io.github.rehyouka.test.entities.AlbumEntity;
+import io.github.rehyouka.test.repos.AlbumsRepo;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -33,11 +34,14 @@ import lombok.RequiredArgsConstructor;
 @ConditionalOnMissingBean(annotation = WithoutDataSource.class)
 @Service
 @RequiredArgsConstructor
-public class WithoutTxUserService {
-    private final UsersRepo repo;
+public class AlbumService {
+    private final AlbumsRepo repo;
 
-    @WithoutTx
-    public UserEntity addOne(UserEntity entity) {
+    public AlbumEntity addOne(AlbumEntity entity) {
         return this.repo.save(entity);
+    }
+
+    public Optional<AlbumEntity> getById(Long id) {
+        return this.repo.findById(id);
     }
 }

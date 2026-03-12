@@ -18,7 +18,6 @@ package io.github.rehyouka.test.daydream.jdbc;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,10 +25,10 @@ import org.springframework.data.domain.Sort;
 
 import java.util.Optional;
 
-import io.github.rehyouka.auth.entities.UserEntity;
-import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.jdbc.api.PageableBuilder;
 import io.github.rehyouka.test.AbstractApplicationTest;
+import io.github.rehyouka.test.entities.AlbumEntity;
+import io.github.rehyouka.test.repos.AlbumsRepo;
 
 /**
  * @author william
@@ -37,7 +36,7 @@ import io.github.rehyouka.test.AbstractApplicationTest;
  */
 class PageableBuilderTest extends AbstractApplicationTest {
     @Autowired
-    UsersRepo repo;
+    AlbumsRepo repo;
 
     @Test
     void t0() throws Exception {
@@ -46,10 +45,10 @@ class PageableBuilderTest extends AbstractApplicationTest {
                 .paging(0, 10)
                 .sorting(Sort.Direction.DESC, "createDate")
                 .build();
-        Page<UserEntity> page = this.repo.findAll(pageable);
+        Page<AlbumEntity> page = this.repo.findAll(pageable);
         Assertions.assertNotNull(page);
         Assertions.assertEquals(1, page.getContent().size());
-        Optional<UserEntity> optionalEntity = page.get().findFirst();
+        Optional<AlbumEntity> optionalEntity = page.get().findFirst();
         Assertions.assertTrue(optionalEntity.isPresent());
         Assertions.assertEquals(-1L, optionalEntity.get().getId());
     }

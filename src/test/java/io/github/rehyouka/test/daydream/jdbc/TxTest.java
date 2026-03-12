@@ -27,11 +27,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-import io.github.rehyouka.auth.entities.UserEntity;
-import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.test.AbstractApplicationTest;
-import io.github.rehyouka.test.services.UserService;
-import io.github.rehyouka.test.services.WithoutTxUserService;
+import io.github.rehyouka.test.entities.AlbumEntity;
+import io.github.rehyouka.test.repos.AlbumsRepo;
+import io.github.rehyouka.test.services.AlbumService;
+import io.github.rehyouka.test.services.WithoutTxAlbumService;
 
 /**
  * @author william
@@ -39,15 +39,15 @@ import io.github.rehyouka.test.services.WithoutTxUserService;
  */
 class TxTest extends AbstractApplicationTest {
     @Autowired
-    WithoutTxUserService withoutTxUserService;
+    WithoutTxAlbumService withoutTxAlbumService;
     @Autowired
-    UserService service;
+    AlbumService service;
     @Autowired
-    UsersRepo repo;
+    AlbumsRepo repo;
 
     @Test
     void t0() throws Exception {
-        Assertions.assertFalse(AopUtils.isAopProxy(this.withoutTxUserService));
+        Assertions.assertFalse(AopUtils.isAopProxy(this.withoutTxAlbumService));
     }
 
     @Test
@@ -59,18 +59,20 @@ class TxTest extends AbstractApplicationTest {
     @Transactional
     @Test
     void t2() {
-        UserEntity entity = UserEntity.builder()
-                .email("test@pajamas.com")
-                .username("test")
-                .password("{noop}test")
+        AlbumEntity entity = AlbumEntity
+                .builder()
+                .region("KR")
+                .artist("JENNIE")
+                .released(2025)
+                .title("Ruby")
                 .build();
-        UserEntity aEntity = this.service.addOne(entity);
+        AlbumEntity aEntity = this.service.addOne(entity);
         Assertions.assertNotNull(aEntity.getId());
     }
 
     @Test
     void t3() {
-        List<UserEntity> entities = this.repo.findAll();
+        List<AlbumEntity> entities = this.repo.findAll();
         Assertions.assertTrue(CollectionUtils.isNotEmpty(entities) && entities.size() == 1);
     }
 

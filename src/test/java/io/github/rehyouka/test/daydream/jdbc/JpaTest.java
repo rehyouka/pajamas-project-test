@@ -26,44 +26,45 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collections;
 import java.util.List;
 
-import io.github.rehyouka.auth.entities.UserEntity;
-import io.github.rehyouka.auth.repos.UsersRepo;
 import io.github.rehyouka.test.AbstractApplicationTest;
+import io.github.rehyouka.test.entities.AlbumEntity;
+import io.github.rehyouka.test.repos.AlbumsRepo;
 
 
 /**
  * @author william
  * @since 2025/5/2
  */
-class JpaTest extends AbstractApplicationTest {
+public class JpaTest extends AbstractApplicationTest {
     @Autowired
-    UsersRepo repo;
+    AlbumsRepo repo;
 
     @Rollback
     @Transactional
     @Test
-    void t0() throws Exception {
-        UserEntity entity = UserEntity
+    public void t0() throws Exception {
+        AlbumEntity entity = AlbumEntity
                 .builder()
-                .username("william")
-                .password("{noop}william")
-                .email("william@pajamas.com")
+                .region("US")
+                .artist("Dijon")
+                .released(2025)
+                .title("Baby")
                 .build();
-        this.repo.save(entity);
-        Long id = entity.getId();
 
-        Assertions.assertNotNull(id);
-        Assertions.assertNotNull(entity.getCreateDate());
-        Assertions.assertNotNull(entity.getUpdateDate());
-        Assertions.assertEquals(0L, entity.getDel());
-        Assertions.assertEquals(0, entity.getVer());
-        Assertions.assertEquals(0L, entity.getCreateUserId());
-        Assertions.assertEquals(0L, entity.getUpdateUserId());
+        AlbumEntity saved = this.repo.save(entity);
+
+        Assertions.assertNotNull(saved.getId());
+        Assertions.assertNotNull(saved.getCreateDate());
+        Assertions.assertNotNull(saved.getUpdateDate());
+        Assertions.assertEquals(0L, saved.getDel());
+        Assertions.assertEquals(0, saved.getVer());
+        Assertions.assertEquals(0L, saved.getCreateUserId());
+        Assertions.assertEquals(0L, saved.getUpdateUserId());
     }
 
     @Test
     void t1() throws Exception {
-        List<UserEntity> entities = this.repo.findAllActiveRecordsByIds(Collections.singletonList(-1L));
+        List<AlbumEntity> entities = this.repo.findAllActiveRecordsByIds(Collections.singletonList(-1L));
         Assertions.assertTrue(CollectionUtils.isNotEmpty(entities) && entities.size() == 1);
     }
 }
