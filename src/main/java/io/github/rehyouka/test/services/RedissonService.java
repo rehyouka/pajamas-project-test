@@ -33,7 +33,7 @@ public class RedissonService {
     @ClusterSynchronized
     public void t1() throws InterruptedException {
         log.info("@ClusterSynchronized.t1() start sleeping.");
-        TimeUnit.SECONDS.sleep(30);
+        TimeUnit.SECONDS.sleep(10);
         log.info("@ClusterSynchronized.t1() sleep completely.");
     }
 }

@@ -1,12 +1,59 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+          - refresh
+          - prometheus
+          # unsafe for prod
+          - env
+          - configprops
+  endpoint:
+    health:
+      show-details: always
+    # unsafe for prod
+    env:
+      show-values: always
+    configprops:
+      show-values: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  tracing:
+    sampling:
+      # for ease of test
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://otel-collector-opentelemetry-collector.monitoring:4318/v1/traces
+
 spring:
   application:
     name: pajamas-project-test
   config:
     import:
       - "classpath:pajamas.yml"
+      - "optional:kubernetes:"
+  cloud:
+    kubernetes:
+      reload:
+        enabled: true
+      config:
+        sources:
+          - name: ${spring.application.name}-config-map
+      secrets:
+        # It will not load secret resources, by default
+        enable-api: true
+        sources:
+          - name: ${spring.application.name}-secret
   autoconfigure:
     exclude:
+      # Avoid to initialize bean (org.springframework.security.provisioning.InMemoryUserDetailsManager)
       - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+
 io:
   github:
     rehyouka:
@@ -21,13 +68,23 @@ io:
       mvc:
         error:
           enable-filter: true
-          enable-resolver: false
+      log:
+        appender:
+          cloud:
+            mdc-enabled: true
+
 server:
   port: 18080
   servlet:
     context-path: /${spring.application.name}
-logging:
-  level:
-    org:
-      springframework:
-        security: TRACE
+
+#logging:
+#  level:
+#    org:
+#      springframework:
+#         security: TRACE
+#         cloud:
+#          kubernetes: DEBUG
+#    io:
+#      kubernetes:
+#        client: DEBUG
