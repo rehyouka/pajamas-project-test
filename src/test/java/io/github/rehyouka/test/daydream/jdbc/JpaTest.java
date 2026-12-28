@@ -24,6 +24,7 @@ import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 import io.github.rehyouka.test.AbstractApplicationTest;
@@ -66,5 +67,33 @@ public class JpaTest extends AbstractApplicationTest {
     void t1() throws Exception {
         List<AlbumEntity> entities = this.repo.findAllActiveRecordsByIds(Collections.singletonList(-1L));
         Assertions.assertTrue(CollectionUtils.isNotEmpty(entities) && entities.size() == 1);
+    }
+
+    @Rollback
+    @Transactional
+    @Test
+    void t2() throws Exception {
+        AlbumEntity entity = this.repo.save(AlbumEntity
+                .builder()
+                .region("JP")
+                .artist("Aimer")
+                .released(2017)
+                .title("BEST SELECTION \"blanc\"")
+                .build());
+        System.out.println("saved=" + entity + "; delDate=" + this.extractDelDate(entity));
+        Long id = entity.getId();
+
+        entity = this.repo.findActiveEntityById(id).orElse(null);
+        System.out.println("found=" + entity + "; delDate=" + this.extractDelDate(entity));
+
+        int affectRows = this.repo.deleteByIdSoftly(id);
+        System.out.println("affectRows=" + affectRows + "; delDate=" + this.extractDelDate(entity));
+
+        entity = this.repo.findById(id).orElse(null);
+        System.err.println("found=" + entity + "; delDate=" + this.extractDelDate(entity));
+    }
+
+    Date extractDelDate(AlbumEntity entity) {
+        return entity != null ? entity.getDelDate() : null;
     }
 }

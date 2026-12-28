@@ -26,6 +26,7 @@ create table PAJAMAS_TEST.T_ALBUM
     RELEASED       INTEGER                  not null,
     TITLE          CHARACTER VARYING(128)   not null,
     DEL            BIGINT                   not null,
+    DEL_DATE       TIMESTAMP,
     VER            INTEGER                  not null,
     CREATE_USER_ID BIGINT                   not null,
     CREATE_DATE    TIMESTAMP                not null,
