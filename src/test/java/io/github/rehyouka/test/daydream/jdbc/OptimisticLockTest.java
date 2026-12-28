@@ -3,17 +3,16 @@ package io.github.rehyouka.test.daydream.jdbc;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import java.util.Optional;
+import org.springframework.retry.annotation.EnableRetry;
 
 import io.github.rehyouka.test.AbstractApplicationTest;
-import io.github.rehyouka.test.entities.AlbumEntity;
 import io.github.rehyouka.test.services.AlbumService;
 
 /**
  * @author william
  * @since 2026/12/28
  */
+@EnableRetry
 class OptimisticLockTest extends AbstractApplicationTest {
     @Autowired
     AlbumService service;
@@ -22,7 +21,7 @@ class OptimisticLockTest extends AbstractApplicationTest {
     @Test
     void t0() throws Exception {
         this.runWithThread(-1L, 1000L);
-        this.runWithThread(-1L, null);
+        this.runWithThread(-1L, 100L);
         Thread.sleep(3000L);
         this.service.getOne(-1L);
     }

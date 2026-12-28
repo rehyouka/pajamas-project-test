@@ -18,6 +18,9 @@ package io.github.rehyouka.test.services;
 
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -47,6 +50,11 @@ public class AlbumService {
         return this.repo.findById(id);
     }
 
+    @Retryable(
+            retryFor = ObjectOptimisticLockingFailureException.class,
+            maxAttempts = 3,
+            backoff = @Backoff(delay = 400L)
+    )
     public void delayedAutoIncrementCount(Long id, Long delayInMs) throws InterruptedException {
         AlbumEntity entity = this.repo.findById(id).orElse(null);
         log.info("entity found is " + this.entity2String(entity));
