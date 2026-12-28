@@ -16,14 +16,13 @@
 
 package io.github.rehyouka.test.clients;
 
-import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * @author william
  * @since 2026/5/10
  */
-@FeignClient(name = "pajamas-project-test-svc")
+//@FeignClient(name = "pajamas-project-test-svc")
 public interface EchoClient {
     @RequestMapping("/pajamas-project-test/echo/hello")
     String hello();

@@ -18,13 +18,12 @@ package io.github.rehyouka.test;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.cloud.openfeign.EnableFeignClients;
 
 /**
  * @author william
  * @since 2026/2/2
  */
-@EnableFeignClients
+//@EnableFeignClients
 @SpringBootApplication
 public class PajamasTestApplication {
     public static void main(String[] args) {

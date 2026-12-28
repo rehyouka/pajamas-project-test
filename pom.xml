@@ -53,16 +53,21 @@
             <groupId>io.github.rehyouka</groupId>
             <artifactId>jdbc</artifactId>
         </dependency>
-        <dependency>
+<!--        <dependency>
             <groupId>io.github.rehyouka</groupId>
             <artifactId>kv</artifactId>
-        </dependency>
+        </dependency>-->
 <!--
         <dependency>
             <groupId>io.github.rehyouka</groupId>
             <artifactId>auth</artifactId>
         </dependency>
 -->
+        <dependency>
+            <groupId>io.github.rehyouka</groupId>
+            <artifactId>strtmpl</artifactId>
+            <version>2026</version>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -78,7 +83,7 @@
             <scope>runtime</scope>
         </dependency>
 
-        <dependency>
+<!--        <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-kubernetes-client-all</artifactId>
         </dependency>
@@ -103,7 +108,7 @@
         <dependency>
             <groupId>io.opentelemetry</groupId>
             <artifactId>opentelemetry-exporter-otlp</artifactId>
-        </dependency>
+        </dependency>-->
     </dependencies>
 
     <dependencyManagement>

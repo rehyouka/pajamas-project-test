@@ -26,6 +26,7 @@ import io.github.rehyouka.jdbc.api.WithoutDataSource;
 import io.github.rehyouka.test.entities.AlbumEntity;
 import io.github.rehyouka.test.repos.AlbumsRepo;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author william
@@ -33,6 +34,7 @@ import lombok.RequiredArgsConstructor;
  */
 @ConditionalOnMissingBean(annotation = WithoutDataSource.class)
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class AlbumService {
     private final AlbumsRepo repo;
@@ -43,5 +45,29 @@ public class AlbumService {
 
     public Optional<AlbumEntity> getById(Long id) {
         return this.repo.findById(id);
+    }
+
+    public void delayedAutoIncrementCount(Long id, Long delayInMs) throws InterruptedException {
+        AlbumEntity entity = this.repo.findById(id).orElse(null);
+        log.info("entity found is " + this.entity2String(entity));
+        if (entity != null) {
+            entity.setCount(entity.getCount()+1);
+            if (delayInMs != null) {
+                Thread.sleep(delayInMs);
+            }
+            entity = this.repo.save(entity);
+            log.info("entity saved is " + this.entity2String(entity));
+        }
+    }
+
+    public void getOne(Long id) {
+        AlbumEntity entity = this.repo.findById(id).orElse(null);
+        log.info("entity is " + this.entity2String(entity));
+    }
+
+    String entity2String(AlbumEntity albumEntity) {
+        return albumEntity != null
+                ? albumEntity + "; ver=" + albumEntity.getVer() + "; updateDate=" + albumEntity.getUpdateDate()
+                : null;
     }
 }

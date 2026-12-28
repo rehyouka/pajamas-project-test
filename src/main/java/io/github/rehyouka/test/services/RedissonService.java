@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.concurrent.TimeUnit;
 
-import io.github.rehyouka.kv.api.ClusterSynchronized;
+//import io.github.rehyouka.kv.api.ClusterSynchronized;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -30,7 +30,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Service
 public class RedissonService {
-    @ClusterSynchronized
+//    @ClusterSynchronized
     public void t1() throws InterruptedException {
         log.info("@ClusterSynchronized.t1() start sleeping.");
         TimeUnit.SECONDS.sleep(10);

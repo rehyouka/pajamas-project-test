@@ -16,15 +16,15 @@
 
 package io.github.rehyouka.test.controllers;
 
-import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.bind.annotation.GetMapping;
+//import org.apache.commons.lang3.StringUtils;
+//import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.beans.factory.annotation.Value;
+//import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
+//import org.springframework.web.client.RestTemplate;
 
-import io.github.rehyouka.test.clients.EchoClient;
+//import io.github.rehyouka.test.clients.EchoClient;
 
 /**
  * @author william
@@ -33,7 +33,7 @@ import io.github.rehyouka.test.clients.EchoClient;
 @RequestMapping("/kube/rpc")
 @RestController
 public class KubeRpcController {
-    @Value("${server.servlet.context-path}")
+/*    @Value("${server.servlet.context-path}")
     private String contextPath;
 
     @Autowired
@@ -55,5 +55,5 @@ public class KubeRpcController {
     @GetMapping("/openfeign")
     public String openfeign() {
         return this.client.hello();
-    }
+    }*/
 }

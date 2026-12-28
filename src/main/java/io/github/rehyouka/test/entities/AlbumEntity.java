@@ -42,4 +42,5 @@ public class AlbumEntity extends AbstractEntity {
     private String artist;
     private Integer released;
     private String title;
+    private Integer count;
 }

@@ -19,16 +19,16 @@ management:
       show-values: always
     configprops:
       show-values: always
-  metrics:
-    tags:
-      application: ${spring.application.name}
-  tracing:
-    sampling:
-      # for ease of test
-      probability: 1.0
-  otlp:
-    tracing:
-      endpoint: http://otel-collector-opentelemetry-collector.monitoring:4318/v1/traces
+#  metrics:
+#    tags:
+#      application: ${spring.application.name}
+#  tracing:
+#    sampling:
+#      # for ease of test
+#      probability: 1.0
+#  otlp:
+#    tracing:
+#      endpoint: http://otel-collector-opentelemetry-collector.monitoring:4318/v1/traces
 
 spring:
   application:
@@ -36,50 +36,54 @@ spring:
   config:
     import:
       - "classpath:pajamas.yml"
-      - "optional:kubernetes:"
-  cloud:
-    kubernetes:
-      reload:
-        enabled: true
-      config:
-        sources:
-          - name: ${spring.application.name}-config-map
-      secrets:
-        # It will not load secret resources, by default
-        enable-api: true
-        sources:
-          - name: ${spring.application.name}-secret
+#      - "optional:kubernetes:"
+#  cloud:
+#    kubernetes:
+#      reload:
+#        enabled: true
+#      config:
+#        sources:
+#          - name: ${spring.application.name}-config-map
+#      secrets:
+#        # It will not load secret resources, by default
+#        enable-api: true
+#        sources:
+#          - name: ${spring.application.name}-secret
   autoconfigure:
     exclude:
       # Avoid to initialize bean (org.springframework.security.provisioning.InMemoryUserDetailsManager)
       - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
 
-io:
-  github:
-    rehyouka:
-      auth:
-        def:
-          endpoints:
-            - pattern: /h2/**
-              methods:
-                - GET
-                - POST
-          disable-frame-options: true
-      mvc:
-        error:
-          enable-filter: true
-      log:
-        appender:
-          cloud:
-            mdc-enabled: true
+#io:
+#  github:
+#    rehyouka:
+#      auth:
+#        def:
+#          endpoints:
+#            - pattern: /h2/**
+#              methods:
+#                - GET
+#                - POST
+#          disable-frame-options: true
+#      mvc:
+#        error:
+#          enable-filter: true
+#      log:
+#        appender:
+#          cloud:
+#            mdc-enabled: true
 
 server:
   port: 18080
   servlet:
     context-path: /${spring.application.name}
 
-#logging:
-#  level:
+logging:
+  level:
+    org:
+      springframework:
+        transaction:
+          interceptor: trace
 #    org:
 #      springframework:
 #         security: TRACE

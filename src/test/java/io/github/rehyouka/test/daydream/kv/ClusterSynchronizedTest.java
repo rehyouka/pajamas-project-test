@@ -31,7 +31,7 @@ import io.github.rehyouka.test.services.RedissonService;
  */
 @WithoutDataSource
 class ClusterSynchronizedTest extends AbstractApplicationTest {
-    @Autowired
+/*    @Autowired
     RedissonService service;
 
     @Test
@@ -47,5 +47,5 @@ class ClusterSynchronizedTest extends AbstractApplicationTest {
     @Test
     void t12() throws Exception {
         this.service.t1();
-    }
+    }*/
 }
