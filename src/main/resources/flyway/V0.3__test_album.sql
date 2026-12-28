@@ -31,12 +31,12 @@ create table PAJAMAS_TEST.T_ALBUM
     CREATE_DATE    TIMESTAMP                not null,
     UPDATE_USER_ID BIGINT                   not null,
     UPDATE_DATE    TIMESTAMP                not null,
-    COUNT          INT                      not null,
+    COUNT          INT                      not null default 0,
     constraint PK_T_ALBUM primary key (ID)
 );
 
 -- data
 INSERT INTO PAJAMAS_TEST.T_ALBUM
-(ID, CREATE_DATE, CREATE_USER_ID, UPDATE_DATE, UPDATE_USER_ID, DEL, VER, REGION, ARTIST, released, TITLE, COUNT)
-VALUES (-1, CURRENT_TIMESTAMP, 0, CURRENT_TIMESTAMP, 0, 0, 0, 'CN', 'Chace', 2025, 'Anti-People Pleaser', 0)
+(ID, CREATE_DATE, CREATE_USER_ID, UPDATE_DATE, UPDATE_USER_ID, DEL, VER, REGION, ARTIST, released, TITLE)
+VALUES (-1, CURRENT_TIMESTAMP, 0, CURRENT_TIMESTAMP, 0, 0, 0, 'CN', 'Chace', 2025, 'Anti-People Pleaser')
 ;

@@ -17,10 +17,10 @@
 package io.github.rehyouka.test.entities;
 
 import io.github.rehyouka.jdbc.api.AbstractEntity;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -42,5 +42,6 @@ public class AlbumEntity extends AbstractEntity {
     private String artist;
     private Integer released;
     private String title;
-    private Integer count;
+    @Builder.Default
+    private Integer count = 0;
 }
