@@ -68,6 +68,11 @@
             <artifactId>strtmpl</artifactId>
             <version>2026</version>
         </dependency>
+        <dependency>
+            <groupId>io.github.rehyouka</groupId>
+            <artifactId>scheduling</artifactId>
+            <version>2026</version>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
