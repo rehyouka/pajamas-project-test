@@ -1,0 +1,10 @@
+io:
+  github:
+    rehyouka:
+      test:
+        a-list:
+          - city-name: Rio de Janeiro
+            year: 2016
+          - city-name: London
+            year: 2012
+        partner: Lord GPT

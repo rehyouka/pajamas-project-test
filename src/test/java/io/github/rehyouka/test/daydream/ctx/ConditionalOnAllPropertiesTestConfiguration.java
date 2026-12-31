@@ -18,7 +18,7 @@ package io.github.rehyouka.test.daydream.ctx;
 
 import org.springframework.context.annotation.Bean;
 
-import io.github.rehyouka.ctx.property.ConditionalOnAllProperties;
+import io.github.rehyouka.ctx.api.ConditionalOnAllProperties;
 
 /**
  * @author william
