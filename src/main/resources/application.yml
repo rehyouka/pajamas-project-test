@@ -72,14 +72,56 @@ io:
         appender:
           cloud:
             mdc-enabled: true
+      ctx:
+        property-monitoring:
+          enabled: true
+          properties:
+            - property-path: io.github.rehyouka.test.favorite.isekais
+              bean-names:
+                - isekaiPropertyChangedListener
+            - property-path: io.github.rehyouka.test.favorite
+              bean-names:
+                - favoritePropertyChangedListener
+                - isekaiPropertyChangedListener
+              skip-initial-loading: false
+      test:
+        favorite:
+          isekais:
+            - name: Overgeared
+              year: 2026
+#            - name: The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life
+#              year: 2026
+#            - name: Clevatess Season 2
+#              year: 2026
+#            - name: Kill La Kill
+#              year: 2013
+            - name: "KonoSuba: God's Blessing on This Wonderful World! Season 3"
+              year: 2024
+            - name: Kill La Kill
+              year: 2013
+            - name: Oshi no Ko
+              year: 2023
+          mysterious-code:
+#            - MUDR411
+#            - SNOS461
+#            - SNOS334
+            - RKI471
+            - KAWD722
+            - PRED801
+
 
 server:
   port: 18080
   servlet:
     context-path: /${spring.application.name}
 
-#logging:
-#  level:
+logging:
+  level:
+    io:
+      github:
+        rehyouka:
+          ctx:
+            property: TRACE
 #    org:
 #      springframework:
 #         security: TRACE
