@@ -14,7 +14,7 @@ app:
     ssl: false
     host: pajamas.test
   monitoring:
-    enabled: true
+    enabled: false
 
 h2:
   username: db-username
@@ -25,6 +25,11 @@ a-redis:
   auth:
     enabled: false
   architecture: standalone
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/redis
+    tag: 7.4.1-debian-12-r3
+    pullPolicy: IfNotPresent
   master:
     service:
       ports:
@@ -34,9 +39,13 @@ a-redis:
         memory: 256Mi
       requests:
         memory: 128Mi
-    image:
-      tag: 7.2.5
+# outdated configuration
+#    image:
+#      tag: 7.4.1-debian-12-r3
     persistence:
       enabled: true
       size: 10Gi
 
+global:
+  security:
+    allowInsecureImages: true

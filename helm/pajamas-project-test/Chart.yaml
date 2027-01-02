@@ -25,7 +25,9 @@ appVersion: "1.16.0"
 
 dependencies:
   - name: redis
-    version: "18.0.0"
+    # outdated tag
+#    version: "18.0.0"
+    version: "20.6.1"
     repository: "https://charts.bitnami.com/bitnami"
     alias: a-redis
     condition: a-redis.enabled

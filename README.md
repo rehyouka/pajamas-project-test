@@ -82,7 +82,7 @@ a8346d259389: Layer already exists
 dev: digest: sha256:ec5bfa229151fb5ad5a1df94b9bee9f9dd021adf434eebbde207cbc02d83db27 size: 1787
 
 # deployment
-PS D:\Projects\pajamas-project-test> helm upgrade --install pajamas-project-test .\helm\pajamas-project-test --namespace pajamas-project-test-dev --create-namespace --values .\helm\pajamas-project-test\values-dev.yaml --wait --timeout 5m
+PS D:\Projects\pajamas-project-test> helm upgrade --install pajamas-project-test ./helm/pajamas-project-test --namespace pajamas-project-test-dev --create-namespace --values ./helm/pajamas-project-test/values-dev.yaml --wait --timeout 5m
 Release "pajamas-project-test" has been upgraded. Happy Helming!
 NAME: pajamas-project-test
 LAST DEPLOYED: Thu May 14 21:21:13 2026
