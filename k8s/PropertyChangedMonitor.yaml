@@ -1,0 +1,53 @@
+# 1. get origin config-map (remove runtime configurations)
+# kubectl get configmap pajamas-project-test-config-map \
+#  -n pajamas-project-test-dev \
+#  -o yaml > ./config-map-dev.yaml
+
+# 2. kubectl apply -f ./k8s/PropertyChangedMonitor.yaml
+
+# 3. check result
+
+apiVersion: v1
+data:
+  config-map.yml: |
+    spring:
+      data:
+        redis:
+          host: pajamas-project-test-a-redis-master
+          port: "16379"
+    management:
+      endpoint:
+        health:
+          probes:
+            enabled: true
+    io:
+      github:
+        rehyouka:
+          test:
+            favorite:
+              isekais:
+                - name: Overgeared
+                  year: 2026
+                - name: The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life
+                  year: 2026
+                - name: Clevatess Season 2
+                  year: 2026
+                # - name: "KonoSuba: God's Blessing on This Wonderful World! Season 3"
+                #   year: 2024
+                - name: Kill La Kill
+                  year: 2013
+                - name: Oshi no Ko (updated)
+                  year: 2023
+              mysterious-code:
+                # - MUDR411
+                # - SNOS461
+                # - SNOS334
+                # - RKI471
+                - KAWD722
+                - PRED801
+                - RKI471
+
+kind: ConfigMap
+metadata:
+  name: pajamas-project-test-config-map
+  namespace: pajamas-project-test-dev
